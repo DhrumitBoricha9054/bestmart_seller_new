@@ -1,0 +1,114 @@
+{
+  "project_info": {
+    "project_number": "415104443878",
+    "project_id": "new-bestmart",
+    "storage_bucket": "new-bestmart.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:415104443878:android:cd1943f31d9ec2bf256227",
+        "android_client_info": {
+          "package_name": "in.bestmart.seller"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "415104443878-0i53dppqngqri3lbb7g7vu3gs09ljnt1.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "in.bestmart.seller",
+            "certificate_hash": "29aa4a56440b491414c0068148aacb9257a191fb"
+          }
+        },
+        {
+          "client_id": "415104443878-p7p6un5rl40412p96svcbsfudpqccv8c.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "in.bestmart.seller",
+            "certificate_hash": "877809cd7f26ae5917c136b3119e8d0cac3f0b82"
+          }
+        },
+        {
+          "client_id": "415104443878-dsnm7sstmllqlpj8to4afnhb2433e50t.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBDp5V1aeAEnwPDV9mNsRRfRa5m_Tkk5Jc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "415104443878-dsnm7sstmllqlpj8to4afnhb2433e50t.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "415104443878-42au00kdngbehm2pe9k8pju62fhgvqfn.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "in.bestmart.seller"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:415104443878:android:a1c69fa53f41f440256227",
+        "android_client_info": {
+          "package_name": "in.co.bestone"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "415104443878-eep32da8bvhg2ova6ggv3bpd2b685691.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "in.co.bestone",
+            "certificate_hash": "29aa4a56440b491414c0068148aacb9257a191fb"
+          }
+        },
+        {
+          "client_id": "415104443878-fbku6gj0qa33nge7kccpnpsqn5un9bva.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "in.co.bestone",
+            "certificate_hash": "877809cd7f26ae5917c136b3119e8d0cac3f0b82"
+          }
+        },
+        {
+          "client_id": "415104443878-dsnm7sstmllqlpj8to4afnhb2433e50t.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBDp5V1aeAEnwPDV9mNsRRfRa5m_Tkk5Jc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "415104443878-dsnm7sstmllqlpj8to4afnhb2433e50t.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "415104443878-42au00kdngbehm2pe9k8pju62fhgvqfn.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "in.bestmart.seller"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

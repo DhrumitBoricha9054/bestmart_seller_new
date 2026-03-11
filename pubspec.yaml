@@ -1,0 +1,96 @@
+name: active_ecommerce_seller_app
+description: A new Flutter project.
+
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+#iOS
+#version: 3.0.4
+#android
+version: 1.0.8+17
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+#  sdk: ">=2.7.0 <3.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.19.0
+  http: ^1.2.1
+  cupertino_icons: ^1.0.8
+  shared_value: ^3.0.0
+  bottom_navy_bar: ^6.0.0
+  webview_flutter: ^4.8.0
+  google_fonts: ^6.2.1
+  provider: ^6.1.2
+  intl_phone_number_input: ^0.7.4
+  toast: ^0.3.0
+  one_context: ^4.0.0
+  package_info_plus: ^4.2.0
+  shimmer: ^3.0.0
+  flutter_launcher_icons: ^0.13.1
+  timeline_list: ^0.0.6
+  timeline_tile: ^2.0.0
+  route_transitions: ^2.0.1
+  validators: ^3.0.0
+  flutter_rating_bar: ^4.0.1
+  image_picker: ^0.8.6+1
+  flutter_summernote: ^1.1.1
+  permission_handler: ^11.3.1
+  flutter_typeahead: ^5.2.0
+  flutter_html: ^3.0.0-beta.2  # Updated version that supports webview_flutter ^4.8.0
+  google_maps_place_picker_mb: ^3.1.2
+  carousel_slider: ^5.0.0
+  flutter_math_fork: ^0.7.2
+  firebase_messaging: ^15.0.1
+  firebase_core: ^3.1.0
+  flutter_local_notifications: ^17.1.2
+  shared_preferences: ^2.2.3
+  cloud_firestore: ^5.0.1
+  url_launcher: ^6.3.0
+  visibility_detector: ^0.4.0+2
+  event_bus: ^2.0.0
+  file_picker: any
+  substring_highlight: ^1.0.33
+  font_awesome_flutter: ^10.7.0
+  collection: ^1.15.0
+  firebase_analytics: ^11.1.0
+  fl_chart: ^0.68.0
+  audioplayers: ^6.1.0
+  audioplayers_darwin: ^6.1.0
+  gif_view: ^0.4.4
+  geocoding: ^3.0.0
+
+dependency_overrides:
+  flutter_local_notifications_linux: ^4.0.0+1
+  flutter_local_notifications_platform_interface: ^7.1.0
+  dbus: ^0.7.10
+  xml: ^6.5.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  google_maps_flutter: ^2.7.0
+  flutter_lints: ^4.0.0
+  rename: ^3.0.2
+
+flutter_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/logo/app_logo.png"
+
+# The following section is specific to Flutter.
+flutter:
+  generate: true
+
+
+  # the material Icons class.
+  uses-material-design: true
+
+  # To add assets to your application, add an assets section, like this:
+  assets:
+    - assets/
+    - assets/logo/
+    - assets/icon/
+    - assets/img/
