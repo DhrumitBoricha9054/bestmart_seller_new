@@ -2,88 +2,106 @@ import 'package:active_ecommerce_seller_app/app_config.dart';
 import 'package:active_ecommerce_seller_app/data_model/common_response.dart';
 import 'package:active_ecommerce_seller_app/data_model/offer_create_response.dart';
 import 'package:active_ecommerce_seller_app/data_model/offer_list_response.dart';
-import 'package:active_ecommerce_seller_app/data_model/edit_offer_response.dart';
 import 'package:active_ecommerce_seller_app/helpers/shared_value_helper.dart';
 import 'package:http/http.dart' as http;
 
 class OfferRepository {
   Future<OfferListResponse> getOffers() async {
-    Uri url = Uri.parse("${AppConfig.BASE_URL_WITH_PREFIX}/offer/all");
+    Uri url = Uri.parse("${AppConfig.BASE_URL_WITH_PREFIX}/videos");
 
     Map<String, String> header = {
       "App-Language": app_language.$,
       "Authorization": "Bearer ${access_token.$}",
+      "Accept": "application/json",
     };
     final response = await http.get(url, headers: header);
-    print("get offers res " + response.body);
+    print("get videos res " + response.body);
     return offerListResponseFromJson(response.body);
   }
 
-  Future<OfferCreateResponse> createOffer(var post_body) async {
-    Uri url = Uri.parse("${AppConfig.BASE_URL_WITH_PREFIX}/offer/create");
+  Future<OfferCreateResponse> createOffer({
+    required String title,
+    String? videoUrl,
+    String? description,
+  }) async {
+    Uri url = Uri.parse("${AppConfig.BASE_URL_WITH_PREFIX}/videos/store");
 
-    Map<String, String> header = {
+    var request = http.MultipartRequest('POST', url);
+    request.headers.addAll({
       "App-Language": app_language.$,
       "Authorization": "Bearer ${access_token.$}",
-      "Content-Type": "application/json",
       "Accept": "application/json",
-    };
-    print("create offer body " + post_body);
+    });
 
-    final response = await http.post(url, headers: header, body: post_body);
+    request.fields['title'] = title;
+    if (videoUrl != null && videoUrl.isNotEmpty) {
+      request.fields['video_url'] = videoUrl;
+    }
+    if (description != null && description.isNotEmpty) {
+      request.fields['description'] = description;
+    }
 
-    print("create offer res " + response.body);
+    print("create video fields: ${request.fields}");
 
-    return offerCreateResponseFromJson(response.body);
+    var streamedResponse = await request.send();
+    var responseBody = await streamedResponse.stream.bytesToString();
+
+    print("create video res: $responseBody");
+
+    return offerCreateResponseFromJson(responseBody);
   }
 
-  Future<EditOfferResponse> editOffer(String id) async {
-    Uri url = Uri.parse("${AppConfig.BASE_URL_WITH_PREFIX}/offer/edit/$id");
+  Future<OfferCreateResponse> updateOffer({
+    required String videoId,
+    String? title,
+    String? videoUrl,
+    String? description,
+  }) async {
+    Uri url = Uri.parse("${AppConfig.BASE_URL_WITH_PREFIX}/videos/update");
 
-    Map<String, String> header = {
+    var request = http.MultipartRequest('POST', url);
+    request.headers.addAll({
       "App-Language": app_language.$,
       "Authorization": "Bearer ${access_token.$}",
-      "Content-Type": "application/json"
-    };
+      "Accept": "application/json",
+    });
 
-    final response = await http.get(url, headers: header);
+    request.fields['video_id'] = videoId;
+    if (title != null && title.isNotEmpty) {
+      request.fields['title'] = title;
+    }
+    if (videoUrl != null && videoUrl.isNotEmpty) {
+      request.fields['video_url'] = videoUrl;
+    }
+    if (description != null && description.isNotEmpty) {
+      request.fields['description'] = description;
+    }
 
-    print("edit offer " + response.body.toString());
+    print("update video fields: ${request.fields}");
 
-    return editOfferResponseFromJson(response.body);
-  }
+    var streamedResponse = await request.send();
+    var responseBody = await streamedResponse.stream.bytesToString();
 
-  Future<OfferCreateResponse> updateOffer(var post_body, String id) async {
-    Uri url = Uri.parse("${AppConfig.BASE_URL_WITH_PREFIX}/offer/update/$id");
+    print("update video res: $responseBody");
 
-    Map<String, String> header = {
-      "App-Language": app_language.$,
-      "Authorization": "Bearer ${access_token.$}",
-      "Content-Type": "application/json",
-      "Accept": "application/json"
-    };
-    print("update offer body " + post_body);
-    print("update offer url " + url.toString());
-
-    final response = await http.post(url, headers: header, body: post_body);
-
-    print("update offer res " + response.body);
-
-    return offerCreateResponseFromJson(response.body);
+    return offerCreateResponseFromJson(responseBody);
   }
 
   Future<CommonResponse> deleteOffer(String id) async {
-    Uri url = Uri.parse("${AppConfig.BASE_URL_WITH_PREFIX}/offer/delete/$id");
+    Uri url = Uri.parse("${AppConfig.BASE_URL_WITH_PREFIX}/videos/delete");
 
-    Map<String, String> header = {
+    var request = http.MultipartRequest('POST', url);
+    request.headers.addAll({
       "App-Language": app_language.$,
       "Authorization": "Bearer ${access_token.$}",
-      "Content-Type": "application/json"
-    };
+      "Accept": "application/json",
+    });
 
-    final response = await http.get(url, headers: header);
+    request.fields['video_id'] = id;
 
-    return commonResponseFromJson(response.body);
+    var streamedResponse = await request.send();
+    var responseBody = await streamedResponse.stream.bytesToString();
+
+    return commonResponseFromJson(responseBody);
   }
 }
-

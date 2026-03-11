@@ -39,38 +39,49 @@ class Offer {
     this.id,
     this.title,
     this.description,
-    this.startDate,
-    this.endDate,
-    this.youtubeShortsLink,
-    this.youtubeShortsDescription,
+    this.videoUrl,
+    this.thumbnailUrl,
+    this.views,
+    this.likesCount,
+    this.commentsCount,
+    this.shareUrl,
+    this.shareToken,
   });
 
   int? id;
   String? title;
   String? description;
-  String? startDate;
-  String? endDate;
-  String? youtubeShortsLink;
-  String? youtubeShortsDescription;
+  String? videoUrl;
+  String? thumbnailUrl;
+  int? views;
+  int? likesCount;
+  int? commentsCount;
+  String? shareUrl;
+  String? shareToken;
 
   factory Offer.fromJson(Map<String, dynamic> json) => Offer(
         id: json["id"],
         title: json["title"],
         description: json["description"],
-        startDate: json["start_date"],
-        endDate: json["end_date"],
-        youtubeShortsLink: json["youtube_shorts_link"],
-        youtubeShortsDescription: json["youtube_shorts_description"],
+        videoUrl: json["video_url"],
+        thumbnailUrl: json["thumbnail_url"],
+        views: json["views"],
+        likesCount: json["likes_count"],
+        commentsCount: json["comments_count"],
+        shareUrl: json["share_url"],
+        shareToken: json["share_token"],
       );
 
   Map<String, dynamic> toJson() => {
         "id": id,
         "title": title,
         "description": description,
-        "start_date": startDate,
-        "end_date": endDate,
-        "youtube_shorts_link": youtubeShortsLink,
-        "youtube_shorts_description": youtubeShortsDescription,
+        "video_url": videoUrl,
+        "thumbnail_url": thumbnailUrl,
+        "views": views,
+        "likes_count": likesCount,
+        "comments_count": commentsCount,
+        "share_url": shareUrl,
+        "share_token": shareToken,
       };
 }
-

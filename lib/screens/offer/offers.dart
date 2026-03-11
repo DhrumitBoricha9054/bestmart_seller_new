@@ -81,7 +81,7 @@ class _OffersState extends State<Offers> {
     return Scaffold(
       appBar: MyAppBar(
               context: context,
-              title: "YouTube Shorts Upload")
+              title: "Videos")
           .show(),
       body: RefreshIndicator(
         onRefresh: refresh,
@@ -153,29 +153,31 @@ class _OffersState extends State<Offers> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                if (_offers[index].youtubeShortsLink != null &&
-                    _offers[index].youtubeShortsLink!.isNotEmpty)
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.play_circle_outline,
-                        color: MyTheme.app_accent_color,
-                        size: 18,
-                      ),
-                      SizedBox(width: 5),
-                      Text(
-                        "YouTube Shorts",
+                Row(
+                  children: [
+                    Icon(
+                      Icons.play_circle_outline,
+                      color: MyTheme.app_accent_color,
+                      size: 18,
+                    ),
+                    SizedBox(width: 5),
+                    Expanded(
+                      child: Text(
+                        _offers[index].title ?? 'No Title',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w600,
                             color: MyTheme.app_accent_color),
                       ),
-                    ],
-                  ),
-                if (_offers[index].youtubeShortsDescription != null &&
-                    _offers[index].youtubeShortsDescription!.isNotEmpty)
+                    ),
+                  ],
+                ),
+                if (_offers[index].description != null &&
+                    _offers[index].description!.isNotEmpty)
                   Text(
-                    _offers[index].youtubeShortsDescription ?? '',
+                    _offers[index].description ?? '',
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
@@ -193,7 +195,7 @@ class _OffersState extends State<Offers> {
               InkWell(
                 onTap: () {
                   MyTransaction(context: context)
-                      .push(EditOffer(id: _offers[index].id.toString()))
+                      .push(EditOffer(offer: _offers[index]))
                       .then((value) => refresh());
                 },
                 child: MyWidget.customCardView(
@@ -252,7 +254,7 @@ class _OffersState extends State<Offers> {
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               Text(
-                "Upload YouTube Shorts",
+                "Add New Video",
                 style: TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 12,
@@ -318,4 +320,3 @@ class _OffersState extends State<Offers> {
             ));
   }
 }
-

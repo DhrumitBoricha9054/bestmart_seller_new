@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'package:active_ecommerce_seller_app/custom/device_info.dart';
 import 'package:active_ecommerce_seller_app/custom/input_decorations.dart';
 import 'package:active_ecommerce_seller_app/custom/localization.dart';
@@ -22,44 +21,19 @@ class _NewOfferState extends State<NewOffer> {
 
   List<dynamic> _errors = [];
 
-  TextEditingController _youtubeShortsLinkController = TextEditingController();
-  TextEditingController _youtubeShortsDescriptionController =
-      TextEditingController();
-
-  String _youtubeShortsLink = "";
-  String _youtubeShortsDescription = "";
-
-  // YouTube URL validation function
-  bool _isValidYouTubeUrl(String url) {
-    if (url.isEmpty) return true; // Optional field
-    final youtubeShortsPattern = RegExp(
-      r'^https?://(www\.)?(youtube\.com/shorts/|youtu\.be/|youtube\.com/watch\?v=)[\w-]+',
-      caseSensitive: false,
-    );
-    return youtubeShortsPattern.hasMatch(url);
-  }
+  TextEditingController _titleController = TextEditingController();
+  TextEditingController _videoUrlController = TextEditingController();
+  TextEditingController _descriptionController = TextEditingController();
 
   _sendCreateOfferReq() async {
-    _errors = [];
-    
-    // Build request body with proper field names
-    Map<String, dynamic> requestBody = {};
-    
-    if (_youtubeShortsLink.isNotEmpty) {
-      requestBody["youtube_shorts_link"] = _youtubeShortsLink;
-    }
-    
-    if (_youtubeShortsDescription.isNotEmpty) {
-      requestBody["youtube_shorts_description"] = _youtubeShortsDescription;
-    }
-    
-    var posBody = jsonEncode(requestBody);
-    print("Request body: $posBody");
-    
     dialogShow();
-    var res = await OfferRepository().createOffer(posBody);
+    var res = await OfferRepository().createOffer(
+      title: _titleController.text.trim(),
+      videoUrl: _videoUrlController.text.trim(),
+      description: _descriptionController.text.trim(),
+    );
     Navigator.pop(loadingContext!);
-    
+
     if (res.result ?? false) {
       ToastComponent.showDialog(res.message.toString(),
           backgroundColor: MyTheme.white,
@@ -69,6 +43,7 @@ class _NewOfferState extends State<NewOffer> {
           duration: Toast.lengthLong);
       Navigator.pop(context);
     } else {
+      _errors = [];
       if (res.message is List) {
         _errors.addAll(res.message);
       } else {
@@ -80,14 +55,8 @@ class _NewOfferState extends State<NewOffer> {
 
   formValidation() {
     _errors = [];
-    _youtubeShortsLink = _youtubeShortsLinkController.text.trim();
-    _youtubeShortsDescription =
-        _youtubeShortsDescriptionController.text.trim();
-
-    if (_youtubeShortsLink.isNotEmpty &&
-        !_isValidYouTubeUrl(_youtubeShortsLink)) {
-      _errors.add(
-          "Please enter a valid YouTube Shorts URL (e.g., https://www.youtube.com/shorts/VIDEO_ID)");
+    if (_titleController.text.trim().isEmpty) {
+      _errors.add("Title is required");
     }
     setState(() {});
   }
@@ -102,7 +71,7 @@ class _NewOfferState extends State<NewOffer> {
     return Scaffold(
       appBar: MyAppBar(
         context: context,
-        title: "Upload YouTube Shorts",
+        title: "Add New Video",
       ).show(),
       body: SingleChildScrollView(
         child: Container(
@@ -113,11 +82,15 @@ class _NewOfferState extends State<NewOffer> {
               SizedBox(
                 height: 20,
               ),
-              buildYouTubeShortsLinkContainer(context),
+              buildTitleContainer(context),
               SizedBox(
                 height: 14,
               ),
-              buildYouTubeShortsDescriptionContainer(context),
+              buildVideoUrlContainer(context),
+              SizedBox(
+                height: 14,
+              ),
+              buildDescriptionContainer(context),
               SizedBox(
                 height: 14,
               ),
@@ -142,37 +115,16 @@ class _NewOfferState extends State<NewOffer> {
                     padding: EdgeInsets.zero,
                   ),
                   onPressed: () {
-                    // Get current values from controllers
-                    _youtubeShortsLink = _youtubeShortsLinkController.text.trim();
-                    _youtubeShortsDescription = _youtubeShortsDescriptionController.text.trim();
-                    
-                    // Validate form
                     formValidation();
-                    
-                    // Check if there are validation errors
                     if (_errors.isNotEmpty) {
-                      // Show validation errors
-                      ToastComponent.showDialog(
-                        _errors.join("\n"),
-                        backgroundColor: MyTheme.white,
-                        textStyle: TextStyle(color: MyTheme.red),
-                        gravity: Toast.center,
-                        context: context,
-                        duration: Toast.lengthLong);
-                    } else {
-                      // Check if at least one field is filled
-                      if (_youtubeShortsLink.isEmpty && _youtubeShortsDescription.isEmpty) {
-                        ToastComponent.showDialog(
-                          "Please enter at least YouTube Shorts Link or Description",
+                      ToastComponent.showDialog(_errors.join("\n"),
                           backgroundColor: MyTheme.white,
                           textStyle: TextStyle(color: MyTheme.red),
                           gravity: Toast.center,
                           context: context,
                           duration: Toast.lengthLong);
-                      } else {
-                        // Proceed with save
-                        _sendCreateOfferReq();
-                      }
+                    } else {
+                      _sendCreateOfferReq();
                     }
                   },
                   child: Container(
@@ -194,12 +146,12 @@ class _NewOfferState extends State<NewOffer> {
     );
   }
 
-  Column buildYouTubeShortsLinkContainer(BuildContext context) {
+  Column buildTitleContainer(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "YouTube Shorts Link",
+          "Title",
           style: TextStyle(
               fontSize: 12,
               color: MyTheme.font_grey,
@@ -215,11 +167,9 @@ class _NewOfferState extends State<NewOffer> {
           height: 45,
           borderRadius: 10,
           child: TextField(
-            controller: _youtubeShortsLinkController,
-            keyboardType: TextInputType.url,
+            controller: _titleController,
             decoration: InputDecorations.buildInputDecoration_1(
-                hint_text:
-                    "Enter YouTube Shorts URL (e.g., https://www.youtube.com/shorts/VIDEO_ID)",
+                hint_text: "Enter video title",
                 borderColor: MyTheme.noColor,
                 hintTextColor: MyTheme.grey_153),
           ),
@@ -228,12 +178,45 @@ class _NewOfferState extends State<NewOffer> {
     );
   }
 
-  Column buildYouTubeShortsDescriptionContainer(BuildContext context) {
+  Column buildVideoUrlContainer(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "YouTube Shorts Description",
+          "Video URL",
+          style: TextStyle(
+              fontSize: 12,
+              color: MyTheme.font_grey,
+              fontWeight: FontWeight.bold),
+        ),
+        SizedBox(
+          height: 10,
+        ),
+        MyWidget.customCardView(
+          backgroundColor: MyTheme.white,
+          elevation: 5,
+          width: DeviceInfo(context).getWidth(),
+          height: 45,
+          borderRadius: 10,
+          child: TextField(
+            controller: _videoUrlController,
+            keyboardType: TextInputType.url,
+            decoration: InputDecorations.buildInputDecoration_1(
+                hint_text: "Enter video URL",
+                borderColor: MyTheme.noColor,
+                hintTextColor: MyTheme.grey_153),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Column buildDescriptionContainer(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          "Description",
           style: TextStyle(
               fontSize: 12,
               color: MyTheme.font_grey,
@@ -249,7 +232,7 @@ class _NewOfferState extends State<NewOffer> {
           height: 100,
           borderRadius: 10,
           child: TextField(
-            controller: _youtubeShortsDescriptionController,
+            controller: _descriptionController,
             maxLines: 4,
             decoration: InputDecorations.buildInputDecoration_1(
                 hint_text: "Enter video description",
@@ -279,4 +262,3 @@ class _NewOfferState extends State<NewOffer> {
         });
   }
 }
-
